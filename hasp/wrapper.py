@@ -681,14 +681,14 @@ def main(indir, outdir, clobber=False, threshold=-50, snrmax=20, no_keyword_filt
                                                                  rejected_list=rejected_list)
         if len(productlist) == 0:
             print("No products to abut for this target")
-            return
-        abutted_product = create_level4_products(productlist, productdict, grating_table=grating_priorities)
-        if abutted_product is not None:
-            level = 6
-            filename = create_output_file_name(abutted_product, 'cross-program', level)
-            filename = os.path.join(outdir, filename)
-            abutted_product.write(filename, clobber, level=6)
-            print(f"   Wrote {filename}")
+        else:
+            abutted_product = create_level4_products(productlist, productdict, grating_table=grating_priorities)
+            if abutted_product is not None:
+                level = 6
+                filename = create_output_file_name(abutted_product, 'cross-program', level)
+                filename = os.path.join(outdir, filename)
+                abutted_product.write(filename, clobber, level=6)
+                print(f"   Wrote {filename}")
 
     else:
         create_products('visit', visitlist, visitdict, indir, snrmax, threshold, outdir,
